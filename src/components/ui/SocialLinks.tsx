@@ -21,12 +21,27 @@ const LinkedIn = (props: SVGProps<SVGSVGElement>) => (
 );
 
 const Mail = (props: SVGProps<SVGSVGElement>) => (
-<svg {...props} viewBox="0 49.4 512 399.42" aria-hidden="true">
-    <path d="M34.91 448.818h81.454V251L0 163.727V413.91c0 19.287 15.622 34.91 34.91 34.91z" fill="currentColor" />
-    <path d="M395.636 448.818h81.455c19.287 0 34.909-15.622 34.909-34.909V163.727L395.636 251z" fill="currentColor" />
-    <path d="M395.636 99.727V251L512 163.727v-46.545c0-43.142-49.25-67.782-83.782-41.891z" fill="currentColor" />
-    <path d="M116.364 251V99.727L256 204.455 395.636 99.727V251L256 355.727z" fill="currentColor" />
-    <path d="M0 117.182v46.545L116.364 251V99.727L83.782 75.291C49.25 49.4 0 74.04 0 117.18z" fill="currentColor" />
+  <svg {...props} viewBox="0 49.4 512 399.42" aria-hidden="true">
+    <path
+      d="M34.91 448.818h81.454V251L0 163.727V413.91c0 19.287 15.622 34.91 34.91 34.91z"
+      fill="currentColor"
+    />
+    <path
+      d="M395.636 448.818h81.455c19.287 0 34.909-15.622 34.909-34.909V163.727L395.636 251z"
+      fill="currentColor"
+    />
+    <path
+      d="M395.636 99.727V251L512 163.727v-46.545c0-43.142-49.25-67.782-83.782-41.891z"
+      fill="currentColor"
+    />
+    <path
+      d="M116.364 251V99.727L256 204.455 395.636 99.727V251L256 355.727z"
+      fill="currentColor"
+    />
+    <path
+      d="M0 117.182v46.545L116.364 251V99.727L83.782 75.291C49.25 49.4 0 74.04 0 117.18z"
+      fill="currentColor"
+    />
   </svg>
 );
 
@@ -46,20 +61,19 @@ const icons: Record<SocialIcon, ComponentType<SVGProps<SVGSVGElement>>> = {
   discord: Discord,
 };
 
-export function SocialLinks() {
+export function SocialLinks({ id = false }: { id?: boolean }) {
   return (
-    <div className="flex items-center gap-2">
+    <div className="socials">
       {socialsConfig.map((social) => {
         const Icon = icons[social.icon];
 
         return (
           <a
             key={social.href}
-            href={social.href}
+            href={id && social.icon === 'mail' ? '/id#contact' : social.href}
             aria-label={social.label}
-            className="grid size-10 place-items-center rounded-lg border border-slate-200 bg-white/75 text-slate-950 shadow-sm shadow-slate-200/70 transition hover:-translate-y-0.5 hover:border-indigo-200 hover:text-indigo-600 focus:outline-none focus:ring-2 focus:ring-indigo-300"
           >
-            <Icon className="size-4" />
+            <Icon className="size-5" />
           </a>
         );
       })}

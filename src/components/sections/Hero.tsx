@@ -1,109 +1,68 @@
-import Image from 'next/image';
-import { BriefcaseBusiness, CheckCircle2, Folder, Users } from 'lucide-react';
-import type { LucideIcon } from 'lucide-react';
-import { Container } from '@/components/layout/Container';
-import { Button } from '@/components/ui/Button';
-import { SocialLinks } from '@/components/ui/SocialLinks';
-import { heroConfig } from '@/config/hero';
+import { ArrowDown, Mail } from 'lucide-react';
+import { heroConfig as hero } from '@/config/hero';
 import { statsConfig } from '@/config/stats';
-
-const statIcons: Record<(typeof statsConfig)[number]['icon'], LucideIcon> = {
-  briefcase: BriefcaseBusiness,
-  folder: Folder,
-  users: Users,
-  check: CheckCircle2,
-};
-
-export function Hero() {
+import { SocialLinks } from '@/components/ui/SocialLinks';
+import { Polaroid } from '@/components/ui/Polaroid';
+export function Hero({ id }: { id: boolean }) {
   return (
-    <section
-      id="home"
-      className="scroll-mt-20 px-4 py-6 sm:px-6 sm:py-8 md:flex md:min-h-[calc(100svh-5rem)] md:snap-start md:items-center lg:px-8"
-    >
-      <Container className="glass relative min-h-auto overflow-hidden rounded-[1.75rem] px-6 py-8 sm:px-10 sm:py-10 lg:min-h-130 lg:px-20">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_52%_20%,rgba(99,102,241,0.13),transparent_26rem)]" />
-
-        <div className="absolute inset-0 lg:hidden">
-          <Image
-            src={heroConfig.avatar.src}
-            alt={heroConfig.avatar.alt}
-            fill
-            priority
-            className="object-contain object-center opacity-[0.16] dark:opacity-[0.11]"
-            sizes="100vw"
+    <section id="home">
+      <div className="mast">
+        <svg className="code-sketch" viewBox="0 0 100 62" aria-hidden="true">
+          <path d="M29 12L7 29l21 15M61 6L40 55M72 18l20 13-23 19" />
+        </svg>
+        <svg className="block-sketch" viewBox="0 0 70 70" aria-hidden="true">
+          <path d="M5 19L34 5l30 14-29 15zM5 19l2 29 28 16 28-15 1-30M35 34v30M23 18l11-5 12 6-11 6z" />
+        </svg>
+        <p className="hello">{id ? 'Halo, saya' : hero.greeting}</p>
+        <h1>
+          {hero.name}
+          <svg viewBox="0 0 620 40" aria-hidden="true">
+            <path d="M6 29 Q231 -7 613 15 Q342 10 125 34" />
+          </svg>
+        </h1>
+        <Polaroid
+          {...hero.avatar}
+          alt={id ? 'Sabilarrusdi memotret diri di cermin' : hero.avatar.alt}
+          caption={id ? 'ini saya!' : "that's me!"}
+          hero
+        />
+        <div className="note">
+          <svg viewBox="0 0 60 60" aria-hidden="true">
+            <path d="M32 4C1 1 -6 53 25 55C63 59 66 1 29 5 M22 18l-1 7M38 18l-1 7M15 32Q29 55 45 31" />
+          </svg>
+          {id ? 'Siap bekerja' : statsConfig[3].value}
+        </div>
+        <svg className="scribble" viewBox="0 0 125 100" aria-hidden="true">
+          <path d="M119 83C75 101 30 70 54 46C76 24 83 65 51 61Q20 59 10 9M6 32L10 7L32 17" />
+        </svg>
+        <svg className="stars" viewBox="0 0 90 85" aria-hidden="true">
+          <path
+            fill="var(--yellow)"
+            d="M54 8L62 33L86 39L64 49L59 77L48 52L23 46L46 34Z"
           />
-          <div className="absolute inset-0 " />
+          <path d="M14 4L16 27M4 17L28 13" />
+        </svg>
+        <p className="role">
+          {id ? 'Pengembang Junior & Kreator Roblox' : hero.title}
+        </p>
+        <p className="intro">
+          {id
+            ? 'Saya membuat situs web dan gim Roblox, dari tampilan awal hingga sistem di baliknya.'
+            : hero.description}
+        </p>
+        <div className="actions">
+          {hero.buttons.map((b, i) => (
+            <a className={'press ' + b.variant} key={b.href} href={b.href}>
+              {id ? (i ? 'Hubungi Saya' : 'Lihat Karya') : b.label}
+              {i ? <Mail size={18} /> : <ArrowDown size={18} />}
+            </a>
+          ))}
         </div>
-
-        <div className="relative grid min-h-140 items-center gap-8 lg:min-h-110 lg:grid-cols-[0.9fr_1.05fr_0.8fr]">
-          <div className="z-10 max-w-xl">
-            <h1 className="text-4xl font-extrabold tracking-normal text-slate-950 sm:text-6xl lg:text-7xl">
-              {heroConfig.greeting}{' '}
-              <span className="text-indigo-600">{heroConfig.name}</span>
-            </h1>
-            <p className="mt-4 text-xl font-semibold text-slate-500 sm:text-2xl">
-              {heroConfig.title}
-            </p>
-            <p className="mt-5 max-w-lg text-base leading-7 text-slate-700 sm:text-lg sm:leading-8">
-              {heroConfig.description}
-            </p>
-            <div className="mt-8 flex flex-row flex-wrap items-center gap-3">
-              {heroConfig.buttons.map((button) => (
-                <Button
-                  key={button.href}
-                  href={button.href}
-                  variant={button.variant}
-                  className="w-auto"
-                >
-                  {button.label}
-                </Button>
-              ))}
-            </div>
-            <div className="mt-8">
-              <p className="mb-3 text-xs font-medium text-slate-500">{heroConfig.followLabel}</p>
-              <SocialLinks />
-            </div>
-          </div>
-
-          <div className="relative order-first mx-auto hidden h-50 w-full max-w-70 sm:h-65 sm:max-w-85 lg:order-0 lg:block lg:h-117.5 lg:max-w-none">
-            <Image
-              src={heroConfig.avatar.src}
-              alt={heroConfig.avatar.alt}
-              fill
-              priority
-              className="object-contain object-bottom drop-shadow-2xl"
-              sizes="(max-width: 640px) 280px, (max-width: 1024px) 380px, 560px"
-            />
-          </div>
-
-          <div className="">
-            <div className="space-y-1">
-              {statsConfig.map((stat) => {
-                const Icon = statIcons[stat.icon];
-
-                return (
-                  <div
-                    key={stat.label}
-                    className="flex items-center gap-4 border-slate-200/80 px-1 py-4 last:border-b-0"
-                  >
-                    <span className="grid size-9 place-items-center rounded-xl bg-slate-100 text-slate-950">
-                      <Icon className="size-4" aria-hidden="true" />
-                    </span>
-                    <span className="text-sm text-slate-600">{stat.label}</span>
-                    <span
-                      className={`ml-auto text-sm font-bold ${
-                        stat.icon === 'check' ? 'text-emerald-600' : 'text-slate-950'
-                      }`}
-                    >
-                      {stat.value}
-                    </span>
-                  </div>
-                );
-              })}
-            </div>
-          </div>
+        <div className="follow">
+          {id ? 'Ikuti saya' : hero.followLabel}
+          <SocialLinks id={id} />
         </div>
-      </Container>
+      </div>
     </section>
   );
 }

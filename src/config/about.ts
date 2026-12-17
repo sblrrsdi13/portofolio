@@ -4,7 +4,7 @@ export const aboutConfig = {
   description:
     "I'm a Junior Developer and Roblox Experience Developer focused on developing modern websites and interactive game experiences. By leveraging AI in my development workflow, I'm able to build faster, more efficient, and more innovative solutions. I'm always enthusiastic about learning new technologies and creating digital products that deliver the best user experience.",
   avatar: {
-    src: '/assets/nestleee-standing.svg',
+    src: '/assets/nestleee-standing.webp',
     alt: 'Standing 3D character illustration of Nestleee',
   },
   button: {

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import { Analytics } from '@vercel/analytics/next';
 import { Footer } from '@/components/layout/Footer';
 import { Navbar } from '@/components/layout/Navbar';
@@ -8,27 +8,39 @@ import { WelcomeScreen } from '@/components/layout/WelcomeScreen';
 import { siteConfig } from '@/config/site';
 import './globals.css';
 
-const inter = Inter({
-  subsets: ['latin'],
-  variable: '--font-inter',
-  display: 'swap',
+const font0 = localFont({
+  src: './fonts/jersey-10.woff2',
+  variable: '--jersey-10',
+  weight: '400',
+  preload: true,
 });
-
-const jetBrainsMono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
+const font1 = localFont({
+  src: './fonts/caveat.woff2',
+  variable: '--caveat',
+  weight: '400 700',
+  preload: true,
 });
-
+const font2 = localFont({
+  src: './fonts/space-grotesk.woff2',
+  variable: '--space-grotesk',
+  weight: '300 700',
+  preload: true,
+});
+const font3 = localFont({
+  src: './fonts/ibm-plex-mono.woff2',
+  variable: '--ibm-plex-mono',
+  weight: '400',
+  preload: false,
+});
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   verification: {
     google: '_Al58ldUDthjf5p5RWvVYcLsjzPgLedJgOloAeq8Kh4',
   },
   icons: {
-    icon: '/assets/profile_head.png',
-    shortcut: '/assets/profile_head.png',
-    apple: '/assets/profile_head.png',
+    icon: '/icons/sabil.png',
+    shortcut: '/icons/sabil.png',
+    apple: '/icons/sabil.png',
   },
   title: {
     default: `${siteConfig.name} | ${siteConfig.title}`,
@@ -47,7 +59,7 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: '/assets/og-image.svg',
+        url: '/assets/og-image.png',
         width: 1200,
         height: 630,
         alt: `${siteConfig.name} portfolio preview`,
@@ -58,7 +70,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: `${siteConfig.name} | ${siteConfig.title}`,
     description: siteConfig.description,
-    images: ['/assets/og-image.svg'],
+    images: ['/assets/og-image.png'],
   },
   robots: {
     index: true,
@@ -66,25 +78,25 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default function SiteLayout({
   children,
+  id,
 }: Readonly<{
   children: React.ReactNode;
+  id: boolean;
 }>) {
   return (
     <html
-      lang="en"
-      className={`${inter.variable} ${jetBrainsMono.variable}`}
+      lang={id ? 'id' : 'en'}
+      className={`${font0.variable} ${font1.variable} ${font2.variable} ${font3.variable}`}
       suppressHydrationWarning
     >
-      <body className="font-sans antialiased" suppressHydrationWarning>
+      <body id="top" className="font-sans antialiased" suppressHydrationWarning>
         <Script id="theme-init" strategy="beforeInteractive">
           {`
             (function () {
               try {
-                var storedTheme = localStorage.getItem('theme');
-                var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-                var theme = storedTheme || (prefersDark ? 'dark' : 'light');
+                var theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
                 document.documentElement.classList.toggle('dark', theme === 'dark');
                 document.documentElement.dataset.theme = theme;
               } catch (_) {
@@ -136,16 +148,18 @@ export default function RootLayout({
                   childList: true,
                   subtree: true,
                 });
+                window.addEventListener("load",function(){obs.disconnect()},{once:true});
               }
             })();
           `}
         </Script>
-        <div className="grid-pattern fixed inset-0 -z-10 opacity-80" />
-        <WelcomeScreen />
-        <Navbar />
-        {children}
-        <Footer />
-        <Analytics />
+        <div className="notebook">
+          <WelcomeScreen id={id} />
+          <Navbar id={id} />
+          {children}
+          <Footer id={id} />
+        </div>
+        {process.env.VERCEL && <Analytics />}
       </body>
     </html>
   );

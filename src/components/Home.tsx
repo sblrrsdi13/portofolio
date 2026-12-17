@@ -5,15 +5,15 @@ import { Hero } from '@/components/sections/Hero';
 import { Portfolio } from '@/components/sections/Portfolio';
 import { Testimonials } from '@/components/sections/Testimonials';
 
-export default function Home() {
+export default function Home({ id }: { id: boolean }) {
   return (
-    <main className="space-y-2 sm:space-y-3">
-      <Hero />
-      <About />
-      <Portfolio />
-      <Experience />
-      <Testimonials />
-      <Contact />
+    <main>
+      <Hero id={id} />
+      <About id={id} />
+      <Portfolio id={id} />
+      <Experience id={id} />
+      <Testimonials id={id} />
+      <Contact id={id} />
     </main>
   );
 }

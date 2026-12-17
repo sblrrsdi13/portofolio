@@ -1,12 +1,7 @@
 export const siteConfig = {
-  name: 'portfolio',
-  brand: {
-    logo: {
-      src: '/assets/profile_head.png',
-      alt: 'Portfolio logo',
-    },
-  },
-  title: 'sabilarrusdi',
+  name: 'Sabilarrusdi',
+  brand: 'Sabil.',
+  title: 'Web & Roblox Developer',
   description:
     'I create Roblox experiences, game systems, UI frameworks, and simple web applications.',
   url: 'https://nestleee.dev',
@@ -22,7 +17,7 @@ export const siteConfig = {
   nav: [
     { label: 'Home', href: '#home' },
     { label: 'About', href: '#about' },
-    { label: 'Portofolio', href: '#portfolio' },
+    { label: 'Portfolio', href: '#portfolio' },
     { label: 'Experience', href: '#experience' },
     { label: 'Contact', href: '#contact' },
   ],
